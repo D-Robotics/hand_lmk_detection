@@ -30,6 +30,41 @@ def generate_launch_description():
         default_value='/hobot_hand_lmk_detection',
         description='websocket smart topic')
 
+    # fb 回灌图源参数 (CAM_TYPE=fb 时生效), 由上层 launch 透传覆盖
+    publish_image_source_arg = DeclareLaunchArgument(
+        'publish_image_source', default_value='./config/test1.nv12',
+        description='fb image source file')
+    publish_image_format_arg = DeclareLaunchArgument(
+        'publish_image_format', default_value='nv12',
+        description='fb image format')
+    publish_output_image_w_arg = DeclareLaunchArgument(
+        'publish_output_image_w', default_value='0',
+        description='fb output image width')
+    publish_output_image_h_arg = DeclareLaunchArgument(
+        'publish_output_image_h', default_value='0',
+        description='fb output image height')
+    usb_video_device_arg = DeclareLaunchArgument(
+        'usb_video_device', default_value='/dev/video8',
+        description='usb camera device')
+    stereo_image_width_arg = DeclareLaunchArgument(
+        'stereo_image_width', default_value='1280',
+        description='dual mipi stereo camera image width')
+    stereo_image_height_arg = DeclareLaunchArgument(
+        'stereo_image_height', default_value='720',
+        description='dual mipi stereo camera image height')
+    stereo_image_framerate_arg = DeclareLaunchArgument(
+        'stereo_image_framerate', default_value='30.0',
+        description='dual mipi stereo camera framerate')
+    stereo_camera_calibration_file_path_arg = DeclareLaunchArgument(
+        'stereo_camera_calibration_file_path', default_value='',
+        description='dual mipi camera calibration file path')
+    stereo_mipi_channel_arg = DeclareLaunchArgument(
+        'stereo_mipi_channel', default_value='0',
+        description='dual mipi camera left channel (top image)')
+    stereo_mipi_channel2_arg = DeclareLaunchArgument(
+        'stereo_mipi_channel2', default_value='2',
+        description='dual mipi camera right channel (bottom image)')
+
     mono2d_body_det_node = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(
@@ -37,7 +72,20 @@ def generate_launch_description():
                 'launch/mono2d_body_detection.launch.py')),
         launch_arguments={
             'smart_topic': LaunchConfiguration('smart_topic'),
-            'mono2d_body_pub_topic': '/hobot_mono2d_body_detection'
+            'mono2d_body_pub_topic': '/hobot_mono2d_body_detection',
+            'publish_image_source': LaunchConfiguration('publish_image_source'),
+            'publish_image_format': LaunchConfiguration('publish_image_format'),
+            'publish_output_image_w': LaunchConfiguration('publish_output_image_w'),
+            'publish_output_image_h': LaunchConfiguration('publish_output_image_h'),
+            'usb_video_device': LaunchConfiguration('usb_video_device'),
+            'stereo_image_width': LaunchConfiguration('stereo_image_width'),
+            'stereo_image_height': LaunchConfiguration('stereo_image_height'),
+            'stereo_image_framerate': LaunchConfiguration('stereo_image_framerate'),
+            'stereo_camera_calibration_file_path': LaunchConfiguration(
+                'stereo_camera_calibration_file_path'),
+            'stereo_mipi_channel': LaunchConfiguration('stereo_mipi_channel'),
+            'stereo_mipi_channel2': LaunchConfiguration(
+                'stereo_mipi_channel2')
         }.items()
     )
 
@@ -61,6 +109,17 @@ def generate_launch_description():
 
     return LaunchDescription([
         web_smart_topic_arg,
+        publish_image_source_arg,
+        publish_image_format_arg,
+        publish_output_image_w_arg,
+        publish_output_image_h_arg,
+        usb_video_device_arg,
+        stereo_image_width_arg,
+        stereo_image_height_arg,
+        stereo_image_framerate_arg,
+        stereo_camera_calibration_file_path_arg,
+        stereo_mipi_channel_arg,
+        stereo_mipi_channel2_arg,
         mono2d_body_det_node,
         hand_lmk_pub_topic_arg,
         hand_lmk_det_node
